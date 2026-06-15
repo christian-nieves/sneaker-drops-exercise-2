@@ -1,0 +1,75 @@
+Exercise 2 — Design the Conversation
+
+STEP 1 
+
+Show every game: GET
+
+Add a new game: POST
+
+Replace game 5's details: PUT
+
+Remove game 5: DELETE
+
+STEP 2
+
+A game was found and returned: 200 OK (2xx)
+Reason: The request succeeded and the server is returning the requested data.
+
+A new game was created: 201 Created (2xx)
+Reason: The request succeeded and a new resource now exists on the server.
+
+A game was deleted with nothing to send back: 204 No Content (2xx)
+Reason: The request succeeded but there is no body to return.
+
+The client asked for a game that doesn't exist: 404 Not Found (4xx)
+Reason: The client made a request for a resource that isn't there — this is a client-side error.
+
+The client sent a broken request body: 400 Bad Request (4xx)
+Reason: The request itself was malformed or invalid — this is a client-side error.
+
+The server's code crashed: 500 Internal Server Error (5xx)
+Reason: Something went wrong on the server's side while processing a valid request.
+
+
+STEP 3 
+
+
+A safe method is one that does not change any data on the server — it only reads/retrieves information. 
+
+An idempotent method is one where making the same request multiple times produces the same result as making it once (the state of the server doesn't change further on repeat calls).
+
+Sorting:
+- GET: Safe and idempotent
+- POST: Neither safe nor idempotent
+- PUT: Idempotent (not safe)
+- DELETE: Idempotent (not safe)
+
+Why POST is neither: POST changes server data (so it's not safe), and sending the same POST request multiple times typically creates multiple new resources (so it's not idempotent either).
+
+
+STEP 4 
+
+Request:
+GET /api/games/3 HTTP/1.1
+Host: localhost:8080
+Accept: application/json
+
+- Method: GET (the first word of the request line)
+- Path: /api/games/3 (the second part of the request line, identifies which resource is being requested)
+- One header: Host: localhost:8080 (tells the server which host the request is for) — Accept: application/json is also a valid header (tells the server what response format the client wants)
+
+Response:
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{
+  "id": 3,
+  "title": "Celeste",
+  "releaseYear": 2018,
+  "rating": 9.1
+}
+
+- Status line: HTTP/1.1 200 OK (the first line of the response)
+- Body: the JSON object containing the game's data (id, title, releaseYear, rating)
+
+The single line that tells the client whether things went well is the status line: "HTTP/1.1 200 OK". The "200 OK" portion specifically indicates success.
